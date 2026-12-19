@@ -1,137 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Zenova is an experimental Linux-based operating system, designed around a thoughtful desktop and the freedom to make your laptop yours.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Zenova — A more personal kind of computing">
-  <meta property="og:description" content="A thoughtful new desktop experience, built on open foundations.">
-  <meta property="og:image" content="assets/zenova.svg">
-  <title>Zenova — A more personal kind of computing</title>
-  <link rel="icon" href="assets/zenova.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216">
-  <script src="script.js?v=20261216" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d1a">
+<meta name="description" content="Zenova is an experimental Linux-based operating system for laptops, built around a calm, consistent desktop.">
+<meta property="og:title" content="Zenova OS">
+<meta property="og:description" content="An experimental desktop operating system for laptops.">
+<meta property="og:image" content="assets/zenova.svg">
+<title>Zenova OS</title>
+<link rel="icon" href="assets/zenova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=20261219">
+<script src="script.js?v=20261219" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="#top" aria-label="Zenova home"><img src="assets/zenova.svg" alt="" width="30" height="30"><span>zenova</span></a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
-      <nav class="nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#experience">Experience</a><a href="#principles">Principles</a><a href="#compatibility">Compatibility</a><a href="#roadmap">Roadmap</a>
-        <a class="nav-link-cta" href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener noreferrer">Explore Zenova <span aria-hidden="true">↗</span></a>
-      </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m6 8 4 4-4 4M12 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8 3.5-2-.6a6 6 0 0 0-.5-1.2l1-1.8-1.4-1.4-1.8 1a6 6 0 0 0-1.2-.5L13.500 4h-3l-.6 2.500a6 6 0 0 0-1.200.5l-1.800-1L5.500 7.400l1 1.800a6 6 0 0 0-.5 1.200L4 12v.1l2 .6c.1.4.3.8.5 1.200l-1 1.800 1.400 1.400 1.800-1c.4.2.8.4 1.200.5l.6 2.400h3l.6-2.400c.4-.1.800-.3 1.200-.5l1.800 1 1.400-1.400-1-1.800c.2-.4.4-.8.5-1.200z" fill="currentColor"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v6M12 7.500v.1" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m20 20-4-4m1-5a6 6 0 1 1-12 0 6 6 0 0 1 12 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav glass">
+  <a class="brand" href="#top"><img src="assets/zenova.svg" alt="" width="24" height="24">Zenova</a>
+  <nav id="links" aria-label="Main">
+    <a href="#desktop">Desktop</a><a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="search-btn" id="open-palette" type="button" aria-label="Search the site"><svg><use href="#i-search"/></svg><kbd>⌘K</kbd></button>
+  <a class="pill" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">Get builds</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1>The laptop OS<br>that stays out of your way.</h1>
+  <p class="lead">Zenova is an experimental Linux-based operating system with a consistent, Mac-inspired desktop. It is in active development and not yet a stable release.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">View experimental builds</a>
+    <a class="btn glass" href="#desktop">Try the desktop</a>
+  </div>
+  <div class="release glass" id="release" aria-live="polite"><span class="dot"></span><span id="release-text">Checking the latest build…</span></div>
+</section>
+
+<section class="stage-wrap" id="desktop" aria-labelledby="demo-title">
+  <h2 id="demo-title" class="sr">Interactive desktop preview</h2>
+  <div class="stage" id="stage" data-wall="1">
+    <div class="menubar glass-flat">
+      <div><img src="assets/zenova.svg" alt="" width="14" height="14"><b id="app-name">Finder</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
+      <div><span>Wi-Fi</span><span>Battery</span><time id="clock">9:41</time></div>
     </div>
-  </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-glow hero-glow-a" aria-hidden="true"></div><div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="hero-content wrap">
-        <div class="eyebrow"><span class="eyebrow-line"></span> A fresh perspective on your PC</div>
-        <h1>Make room for<br><span class="type-gradient">what matters.</span></h1>
-        <p class="hero-description">Meet Zenova. A Linux-based operating system being built around a considered desktop, useful everyday tools and the freedom to shape your own experience.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener noreferrer">Explore experimental builds <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="#experience">Discover the idea <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="hero-footnote"><span class="live-dot"></span> In active development <span class="footnote-separator">·</span> Not yet a stable release</p>
-      </div>
-
-      <div class="product-stage wrap" aria-label="Concept preview of the Zenova desktop">
-        <div class="stage-halo" aria-hidden="true"></div>
-        <div class="desktop-frame">
-          <div class="desktop-menubar">
-            <div class="menubar-left"><img src="assets/zenova.svg" alt="" width="16" height="16"><strong>Zenova</strong><span>Workspace</span><span>Window</span><span>Help</span></div>
-            <div class="menubar-right"><span class="menu-status"></span><span>Wi-Fi</span><span>Battery</span><time class="desktop-clock">10:24</time></div>
-          </div>
-          <div class="desktop-wallpaper">
-            <div class="wallpaper-light light-one"></div><div class="wallpaper-light light-two"></div><div class="wallpaper-ribbon ribbon-one"></div><div class="wallpaper-ribbon ribbon-two"></div>
-            <div class="desktop-widget">
-              <span class="widget-label">YOUR SPACE</span><strong>Good morning.</strong><span class="widget-caption">A clear space to think, create and get things done.</span>
-              <div class="widget-rule"></div><span class="widget-date">MONDAY · YOUR DAY, YOUR WAY</span>
-            </div>
-            <div class="desktop-shortcuts"><div class="shortcut"><span class="shortcut-icon files-icon">▤</span><span>Files</span></div><div class="shortcut"><span class="shortcut-icon settings-icon">⚙</span><span>Settings</span></div><div class="shortcut"><span class="shortcut-icon terminal-icon">⌘</span><span>Terminal</span></div></div>
-            <div class="desktop-dock" aria-hidden="true"><span class="dock-app app-zenova"><img src="assets/zenova.svg" alt=""></span><span class="dock-app app-files">▤</span><span class="dock-app app-browser">◉</span><span class="dock-app app-terminal">⌘</span><span class="dock-app app-settings">⚙</span><i></i><span class="dock-app app-trash">⌑</span></div>
-          </div>
-        </div>
-        <div class="stage-label stage-label-left"><span class="label-dot"></span> A desktop concept</div>
-        <div class="stage-label stage-label-right">Designed for everyday focus <span>✳</span></div>
-      </div>
-      <div class="hero-bottom wrap"><span>OPEN FOUNDATIONS</span><span>THOUGHTFUL BY DESIGN</span><span>BUILT TO EVOLVE</span></div>
+    <section class="win glass" id="win-files" hidden aria-label="Files" style="left:6%;top:12%;width:min(440px,88%)">
+      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Files</b></header>
+      <div class="files"><ul class="side"><li class="on">Home</li><li>Documents</li><li>Downloads</li><li>Pictures</li></ul>
+      <ul class="list"><li><svg><use href="#i-folder"/></svg>Projects<small>12 items</small></li><li><svg><use href="#i-folder"/></svg>Documents<small>38 items</small></li><li><svg><use href="#i-folder"/></svg>Downloads<small>7 items</small></li><li><svg><use href="#i-folder"/></svg>Pictures<small>204 items</small></li></ul></div>
     </section>
 
-    <section class="intro section-pad wrap reveal" id="experience">
-      <div class="section-index">01 <span>THE EXPERIENCE</span></div>
-      <div class="intro-copy"><h2>Your computer should feel like <span>your space.</span></h2><p>Not a maze of settings. Not a wall between you and your work. Zenova is an independent OS project exploring a calmer, more cohesive way to use a laptop — with the flexibility of open-source foundations.</p></div>
+    <section class="win glass" id="win-term" hidden aria-label="Terminal" style="left:22%;top:26%;width:min(460px,90%)">
+      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Terminal</b></header>
+      <div class="term" id="term"><div id="out"><p>Zenova experimental shell. Type <code>help</code>.</p></div>
+      <form id="term-form" autocomplete="off"><label for="cmd">zenova ~ %</label><input id="cmd" spellcheck="false" autocapitalize="off"></form></div>
     </section>
 
-    <section class="story-grid wrap reveal" aria-label="Zenova design principles">
-      <article class="story-card story-card-large">
-        <div class="story-visual visual-desktop"><div class="visual-orb"></div><div class="visual-glass"><span>ZENOVA / 01</span><b>Clarity<br>in every detail.</b><i></i></div></div>
-        <div class="story-meta"><span>01 / THE DESKTOP</span><span>↗</span></div><h3>A little less noise.</h3><p>A considered visual language that keeps the interface out of your way and your attention on what matters.</p>
-      </article>
-      <article class="story-card">
-        <div class="story-visual visual-foundation"><div class="foundation-mark">Z<span>✳</span></div><div class="foundation-lines"><i></i><i></i><i></i></div></div>
-        <div class="story-meta"><span>02 / THE FOUNDATION</span><span>↗</span></div><h3>Open at the core.</h3><p>Built on Linux, with transparency, flexibility and community-shaped progress at its heart.</p>
-      </article>
-      <article class="story-card">
-        <div class="story-visual visual-horizon"><div class="horizon-sun"></div><div class="horizon-line"></div><div class="horizon-line horizon-line-two"></div></div>
-        <div class="story-meta"><span>03 / THE JOURNEY</span><span>↗</span></div><h3>Made to keep growing.</h3><p>Shaped through real hardware testing, careful iteration and feedback from the people who use it.</p>
-      </article>
-    </section>
-
-    <section class="manifesto reveal" id="principles">
-      <div class="wrap manifesto-inner"><div class="section-index">02 <span>WHAT WE BELIEVE</span></div><p>Technology should feel <em>empowering.</em><br>Not overwhelming.</p><span class="manifesto-caption">That is the idea behind Zenova.</span></div>
-    </section>
-
-    <section class="capabilities section-pad wrap reveal">
-      <div class="section-index">03 <span>THE BIGGER PICTURE</span></div>
-      <div class="capabilities-heading"><h2>More than a desktop.<br><span>A whole ecosystem.</span></h2><p>We're working toward an operating system that feels coherent from the first boot to the tools you use every day. These are project directions, not claims that every capability is available today.</p></div>
-      <div class="capability-list">
-        <article><span class="capability-number">01</span><div><h3>A cohesive desktop</h3><p>A consistent visual and interaction language across the core experience.</p></div><span class="capability-status status-building">In development</span></article>
-        <article><span class="capability-number">02</span><div><h3>Hardware that feels at home</h3><p>Ongoing work on laptop support, drivers, performance and reliable installation.</p></div><span class="capability-status">Testing</span></article>
-        <article><span class="capability-number">03</span><div><h3>A practical app experience</h3><p>A long-term goal of making familiar applications easier to access and manage.</p></div><span class="capability-status">Planned</span></article>
-        <article><span class="capability-number">04</span><div><h3>Tools for curious minds</h3><p>Room for terminal workflows, customization and developer-friendly tools.</p></div><span class="capability-status">Planned</span></article>
-        <article><span class="capability-number">05</span><div><h3>Updates you can trust</h3><p>A dependable path for delivering fixes, improvements and future releases.</p></div><span class="capability-status">Planned</span></article>
+    <section class="win glass" id="win-set" hidden aria-label="Settings" style="left:10%;top:18%;width:min(400px,90%)">
+      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Settings</b></header>
+      <div class="set">
+        <div class="row"><span>Appearance</span><div class="seg" role="group" aria-label="Appearance"><button data-theme="dark" aria-pressed="true">Dark</button><button data-theme="light" aria-pressed="false">Light</button></div></div>
+        <div class="row"><span>Wallpaper</span><div class="swatches" role="group" aria-label="Wallpaper"><button class="w1" data-wall="1" aria-label="Dusk" aria-pressed="true"></button><button class="w2" data-wall="2" aria-label="Lagoon" aria-pressed="false"></button><button class="w3" data-wall="3" aria-label="Ember" aria-pressed="false"></button></div></div>
+        <div class="row"><span>Reduce transparency</span><button class="switch" id="sw-glass" role="switch" aria-checked="false" aria-label="Reduce transparency"></button></div>
       </div>
     </section>
 
-    <section class="compatibility-section reveal" id="compatibility">
-      <div class="wrap compatibility-layout">
-        <div class="compatibility-copy"><div class="section-index">04 <span>BUILT FOR LAPTOPS</span></div><h2>Your hardware<br>is part of the story.</h2><p>Zenova is being developed with laptops in mind. Compatibility depends on each device's processor, firmware, graphics, wireless hardware and the build being tested.</p><a class="inline-link" href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener noreferrer">Follow hardware development <span>↗</span></a></div>
-        <div class="hardware-panel"><div class="hardware-panel-head"><span class="status-ring"></span><span>COMPATIBILITY SNAPSHOT</span><small>EARLY DEVELOPMENT</small></div>
-          <div class="hardware-row"><span class="hardware-icon">⌁</span><div><strong>Architecture</strong><small>Current target: x86-64</small></div><span class="hardware-tag tag-target">Target</span></div>
-          <div class="hardware-row"><span class="hardware-icon">▧</span><div><strong>Graphics & display</strong><small>Device and driver testing ongoing</small></div><span class="hardware-tag">Testing</span></div>
-          <div class="hardware-row"><span class="hardware-icon">⌁</span><div><strong>Wi-Fi, audio & peripherals</strong><small>Support varies by hardware</small></div><span class="hardware-tag">Testing</span></div>
-          <div class="hardware-note">Always check the latest release notes and back up your data before testing an experimental build.</div>
-        </div>
-      </div>
+    <section class="win glass" id="win-about" hidden aria-label="About Zenova" style="left:30%;top:14%;width:min(330px,88%)">
+      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>About</b></header>
+      <div class="about"><img src="assets/zenova.svg" alt="" width="64" height="64"><h3>Zenova OS</h3><p>Experimental build<br>Linux foundation, x86-64 target</p><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">Source on GitHub</a></div>
     </section>
 
-    <section class="roadmap section-pad wrap reveal" id="roadmap">
-      <div class="section-index">05 <span>THE ROAD AHEAD</span></div>
-      <div class="roadmap-heading"><h2>One thoughtful step<br>at a time.</h2><p>We want to get the foundations right before calling Zenova ready for everyday use.</p></div>
-      <div class="roadmap-list">
-        <article class="roadmap-item"><span>01</span><div><h3>Core system</h3><p>Bootable images, installation flow and desktop foundations.</p></div><b class="roadmap-current">In development</b></article>
-        <article class="roadmap-item"><span>02</span><div><h3>Hardware confidence</h3><p>Broader laptop testing, driver coverage and performance refinement.</p></div><b>Ongoing</b></article>
-        <article class="roadmap-item"><span>03</span><div><h3>Updates and applications</h3><p>Reliable update delivery and a more complete application experience.</p></div><b>Planned</b></article>
-        <article class="roadmap-item"><span>04</span><div><h3>Public readiness</h3><p>Documentation, testing and release quality before a stable milestone.</p></div><b>Planned</b></article>
-      </div>
-    </section>
+    <nav class="dock glass" id="dock" aria-label="Dock">
+      <button data-open="win-about" aria-label="About Zenova"><img src="assets/zenova.svg" alt="" width="30" height="30"></button>
+      <button class="a-files" data-open="win-files" data-name="Files" aria-label="Files"><svg><use href="#i-folder"/></svg></button>
+      <button class="a-term" data-open="win-term" data-name="Terminal" aria-label="Terminal"><svg><use href="#i-term"/></svg></button>
+      <button class="a-set" data-open="win-set" data-name="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+    </nav>
+  </div>
+  <p class="caption">A working preview. Open apps from the dock, drag windows by their title bar, and change the look in Settings.</p>
+</section>
 
-    <section class="closing-section reveal">
-      <div class="closing-glow" aria-hidden="true"></div><div class="wrap closing-inner"><div class="section-index">THE NEXT CHAPTER</div><h2>A new perspective<br>starts here.</h2><p>Explore the source, follow the work and help shape what Zenova becomes.</p><div class="hero-actions"><a class="button button-light" href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener noreferrer">Explore the project <span>↗</span></a><a class="button button-ghost" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener noreferrer">View experimental builds <span>↗</span></a></div><div class="safety-note"><span>ⓘ</span><p><strong>A note on early builds.</strong> Zenova is experimental software. Builds may contain bugs, incomplete features or hardware limitations. Back up your files and avoid installing on a device that contains important data.</p></div></div>
-    </section>
-  </main>
+<section class="block" id="features">
+  <h2>Designed as one system.</h2>
+  <p class="sub">What Zenova is aiming for, and where each part stands today.</p>
+  <div class="bento">
+    <article class="glass tall"><span class="tag live">In development</span><h3>A desktop with one design language</h3><p>Menu bar, dock, windows and settings that look and behave the same everywhere, with translucent materials that pick up your wallpaper.</p></article>
+    <article class="glass"><span class="tag live">In development</span><h3>Install next to Windows</h3><p>An installer that boots straight into setup and uses a free partition, leaving your existing system alone.</p></article>
+    <article class="glass"><span class="tag">Planned</span><h3>Built-in updates</h3><p>System and app updates delivered from one place.</p></article>
+    <article class="glass wide"><span class="tag">Planned</span><h3>More apps, over time</h3><p>Linux applications first. Support for Windows and Android apps is a long-term goal and is not available in current builds.</p></article>
+  </div>
+</section>
 
-  <footer class="site-footer"><div class="wrap footer-top"><a class="brand" href="#top"><img src="assets/zenova.svg" alt="" width="27" height="27"><span>zenova</span></a><p>A more personal kind of computing.</p><div class="footer-links"><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener noreferrer">Feedback</a><a href="#roadmap">Roadmap</a></div></div><div class="wrap footer-bottom"><span>© <span id="year"></span> Zenova OS Project</span><span>Built on open foundations.</span></div></footer>
+<section class="block" id="hardware">
+  <h2>Made for laptops.</h2>
+  <p class="sub">Support depends on your processor, graphics, Wi-Fi and the build you test.</p>
+  <div class="table glass" role="table" aria-label="Hardware status">
+    <div role="row"><b role="cell">Architecture</b><span role="cell">x86-64</span><span class="tag" role="cell">Target</span></div>
+    <div role="row"><b role="cell">Graphics and display</b><span role="cell">Driver coverage varies by device</span><span class="tag live" role="cell">Testing</span></div>
+    <div role="row"><b role="cell">Wi-Fi, audio, trackpad</b><span role="cell">Depends on the hardware</span><span class="tag live" role="cell">Testing</span></div>
+    <div role="row"><b role="cell">ARM devices</b><span role="cell">Not supported</span><span class="tag" role="cell">Not planned</span></div>
+  </div>
+  <p class="note">Back up your files before testing an experimental build, and avoid installing on a machine that holds important data.</p>
+</section>
+
+<section class="block" id="roadmap">
+  <h2>Roadmap.</h2>
+  <ol class="road">
+    <li class="now glass"><h3>Core system</h3><p>Bootable images, the installer and the desktop foundations.</p><span class="tag live">In development</span></li>
+    <li class="glass"><h3>Hardware confidence</h3><p>Wider laptop testing and driver coverage.</p><span class="tag">Next</span></li>
+    <li class="glass"><h3>Updates and apps</h3><p>Reliable system updates and an app store experience.</p><span class="tag">Planned</span></li>
+    <li class="glass"><h3>Public release</h3><p>Documentation and testing before a stable milestone.</p><span class="tag">Planned</span></li>
+  </ol>
+</section>
+
+<section class="block faq" id="faq">
+  <h2>Questions.</h2>
+  <details class="glass"><summary>Is Zenova ready for daily use?</summary><p>No. It is experimental software, so expect bugs and missing features.</p></details>
+  <details class="glass"><summary>Is it based on Linux?</summary><p>Yes. Zenova is built on Linux and open-source components.</p></details>
+  <details class="glass"><summary>Will it run Windows apps?</summary><p>That is a long-term goal. It is not part of any current build, and we will say so here once it works.</p></details>
+  <details class="glass"><summary>Will it erase Windows?</summary><p>The installer is being designed to use a separate partition. Until that is verified in a release, test on a spare machine.</p></details>
+  <details class="glass"><summary>Where do I report a problem?</summary><p>Open an issue on the <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">GitHub repository</a> and include your laptop model.</p></details>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© <span id="year"></span> Zenova OS Project</span>
+  <span><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">Feedback</a><a href="https://github.com/Isaacog12/zenova-website" target="_blank" rel="noopener">Website source</a></span>
+</footer>
+
+<div class="palette-bg" id="palette" hidden>
+  <div class="palette glass" role="dialog" aria-modal="true" aria-label="Search">
+    <input id="pq" placeholder="Search Zenova" autocomplete="off" spellcheck="false" aria-label="Search">
+    <ul id="plist"></ul>
+  </div>
+</div>
 </body>
 </html>
