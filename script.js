@@ -5,19 +5,23 @@ $("#year").textContent=new Date().getFullYear();
 // Clock
 const clock=$("#clock"),tick=()=>clock.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});tick();setInterval(tick,3e4);
 
-// Latest release from GitHub, with a plain fallback
-fetch("https://api.github.com/repos/Isaacog12/zenova-os/releases?per_page=1").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
- const r=list[0],el=$("#release-text"),dot=$(".dot");
- if(!r){el.textContent="No tagged release yet. Follow progress on GitHub.";return}
- dot.classList.add("ok");
- const d=new Date(r.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
- el.innerHTML=`Latest ${r.prerelease?"experimental ":""}build: <a href="${r.html_url}" target="_blank" rel="noopener">${(r.name||r.tag_name).replace(/</g,"&lt;")}</a>, ${d}`;
-}).catch(()=>{$("#release-text").innerHTML='See the <a href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">releases page</a> for the latest build.'});
+// Latest installable image. Component and dock update releases are skipped.
+const releases="https://github.com/Isaacog12/zenova-os/releases";
+fetch("https://api.github.com/repos/Isaacog12/zenova-os/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
+ const r=list.find(x=>!x.draft&&x.assets.some(a=>/\.iso($|\.)/i.test(a.name))),el=$("#release-text");
+ if(!r){el.textContent="No installable image published yet.";return}
+ $(".dot").classList.add("ok");
+ const a=document.createElement("a");a.href=r.html_url;a.target="_blank";a.rel="noopener";a.textContent=r.name||r.tag_name;
+ el.replaceChildren(`Latest ${r.prerelease?"experimental ":""}image: `,a,`, ${new Date(r.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`);
+}).catch(()=>{$("#release-text").innerHTML=`See the <a href="${releases}" target="_blank" rel="noopener">releases page</a> for the latest build.`});
+
+// Shortcut label
+if(!/Mac|iPhone|iPad/.test(navigator.platform))$("#open-palette kbd").textContent="Ctrl K";
 
 // Windows: open, close, zoom, drag
 const stage=$("#stage"),appName=$("#app-name");let z=10;
 const focusWin=w=>{w.style.zIndex=++z;const b=$(`[data-open="${w.id}"]`);appName.textContent=b?.dataset.name||"Zenova"};
-const toggle=(id,show)=>{const w=$("#"+id),b=$(`[data-open="${id}"]`);w.hidden=!show;b?.classList.toggle("open",show);if(show){focusWin(w);if(id==="win-term")$("#cmd").focus()}};
+const toggle=(id,show)=>{const w=$("#"+id),b=$(`[data-open="${id}"]`);w.hidden=!show;b?.classList.toggle("open",show);if(show){focusWin(w);if(id==="win-term")$("#cmd").focus({preventScroll:true})}};
 $$("[data-open]").forEach(b=>b.addEventListener("click",()=>{const w=$("#"+b.dataset.open);toggle(w.id,w.hidden)}));
 $$(".win").forEach(w=>{
  w.addEventListener("pointerdown",()=>focusWin(w));
@@ -29,6 +33,9 @@ $$(".win").forEach(w=>{
   const x=Math.min(Math.max(ox+e.clientX-sx,-w.offsetWidth+80),stage.clientWidth-80),y=Math.min(Math.max(oy+e.clientY-sy,28),stage.clientHeight-40);
   w.style.left=x+"px";w.style.top=y+"px"});
 });
+
+// Show one window on load so the preview is not an empty desktop
+toggle("win-files",true);
 
 // Dock magnification (pointer devices only)
 const dock=$("#dock"),icons=$$("button",dock);
