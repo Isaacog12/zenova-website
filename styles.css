@@ -3,8 +3,7 @@
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{font:17px/1.5 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh;
-background-image:radial-gradient(60vw 50vh at 12% 4%,rgba(140,123,255,.38),transparent 70%),radial-gradient(55vw 45vh at 92% 22%,rgba(95,215,230,.22),transparent 70%),radial-gradient(60vw 50vh at 40% 100%,rgba(140,123,255,.22),transparent 70%);background-attachment:fixed}
+body{font:17px/1.5 var(--font);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -104,6 +103,8 @@ h3{font-size:19px;letter-spacing:-.01em;margin:12px 0 6px}
 #plist li small{color:var(--muted)}#plist li.sel{background:rgba(255,255,255,.16)}
 
 @media(max-width:760px){#links,.search-btn kbd{display:none}.nav{padding-left:14px}.hero{padding-top:130px}.bento,.road{grid-template-columns:1fr}.tall{grid-row:auto}
-.table div{grid-template-columns:1fr auto}.table div span:nth-child(2){grid-column:1/-1;order:3}.stage{aspect-ratio:4/3}.laptop{padding:12px 8px 8px}.files{grid-template-columns:1fr}.side{display:none}.foot a{margin:0 16px 0 0}}
+.table div{grid-template-columns:1fr auto}.table div span:nth-child(2){grid-column:1/-1;order:3}.stage{aspect-ratio:3/4}.menubar span{display:none}
+.win{left:8px!important;top:38px!important;width:calc(100% - 16px)!important}.win.max{top:36px!important;width:auto!important}.win .bar{cursor:default}
+.term{height:220px}.dock{gap:8px}.dock button{width:46px;height:46px}.laptop{padding:12px 8px 8px}.files{grid-template-columns:1fr}.side{display:none}.foot a{margin:0 16px 0 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.glass,.glass-flat{-webkit-backdrop-filter:none;backdrop-filter:none;background:#232640}}
