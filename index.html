@@ -128,14 +128,23 @@
   <h2>Applications and software sources.</h2>
   <p class="sub">The project is building toward a familiar Linux application experience while keeping optional compatibility layers clearly separate from native support.</p>
   <div class="bento">
-    <article class="glass"><span class="tag live">Configured in source</span><h3>APT and Debian packages</h3><p>Native Debian packages are the primary system and application delivery foundation. Signed APT verification is part of the documented configuration.</p></article>
+    <article class="glass"><span class="tag live">Configured in source</span><h3>APT and Debian packages</h3><p>Native Debian packages are the primary system delivery foundation. A public APT archive publishing model and signed metadata are documented, but the archive must not be treated as an active update channel until a signed release is published and independently verified.</p></article>
     <article class="glass"><span class="tag live">Configured in source</span><h3>Flatpak</h3><p>Flatpak integration and the GNOME Software plugin path are included in the package configuration. Installation has not yet been tested from a successful ISO.</p></article>
     <article class="glass"><span class="tag">Foundation in source</span><h3>AppImage</h3><p>FUSE and compatibility packages are included as a support foundation. Actual AppImage execution has not been validated.</p></article>
     <article class="glass"><span class="tag">Optional helpers</span><h3>Windows and Android apps</h3><p>Optional Wine/Winetricks and Waydroid setup helpers exist. Compatibility depends on the application, kernel, graphics stack and hardware; neither is guaranteed.</p></article>
   </div>
+  <h3 class="apps-heading">Zenova desktop applications</h3>
+  <p class="sub">The Store repository documents three separately packaged desktop applications. They are under development; this is not a claim that they are already installable on a released Zenova image.</p>
+  <div class="bento">
+    <article class="glass"><span class="tag">In development</span><h3>Zenova Store</h3><p>A GTK 4 and Libadwaita desktop app store. The initial discovery experience is based on AppStream metadata; package transactions are gated on target-system compatibility and safety checks.</p></article>
+    <article class="glass"><span class="tag">In development</span><h3>Zenova Files</h3><p>A native file manager with folder navigation, in-folder search, copy, cut, paste, rename, new-folder creation, default-app opening and Trash integration.</p></article>
+    <article class="glass"><span class="tag">In development</span><h3>Zenova Browser</h3><p>A WebKitGTK-based browser with tabs, address and search navigation, bookmarks, history, downloads and ephemeral private tabs.</p></article>
+    <article class="glass"><span class="tag">In development</span><h3>Zenova Music</h3><p>A local music library and player using GStreamer, with favourites and playlists. It indexes user-selected folders and does not move or modify original audio files.</p></article>
+  </div>
   <div class="doc-links">
-    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Zenova Store source</a>
-    <a href="https://github.com/Isaacog12/zenova-apt" target="_blank" rel="noopener">Zenova APT repository</a>
+    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Zenova Store and desktop apps source</a>
+    <a href="https://github.com/Isaacog12/zenova-apt" target="_blank" rel="noopener">Zenova APT archive source</a>
+    <a href="https://isaacog12.github.io/zenova-apt/apt" target="_blank" rel="noopener">Documented APT archive endpoint</a>
     <a href="https://github.com/Isaacog12/zenova-updates" target="_blank" rel="noopener">Zenova update infrastructure</a>
   </div>
 </section><section class="block" id="hardware">
