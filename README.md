@@ -1,43 +1,21 @@
 # Zenova Website
 
-The official public website for the **Zenova OS** project. This repository is intentionally separate from the operating-system source repository.
+The official Zenova OS website, built with **Next.js, React 19 and TypeScript**.
 
-## Stack
-
-- Semantic HTML
-- Responsive CSS
-- Vanilla JavaScript
-- GitHub Pages deployment through GitHub Actions
-
-There is no package manager, build step, framework runtime or server requirement.
-
-## Preview locally
-
-Open `index.html` in a browser, or run a static server from the repository root:
-
+## Development
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
+```
+Open http://localhost:3000.
+
+## Production
+```bash
+npm run build
+npm start
 ```
 
-Then visit http://localhost:8000.
+## Migration status
+The App Router renders the existing semantic page as React elements using html-react-parser, with TypeScript for the application shell. Existing desktop-preview interactions are temporarily retained through app/site-interactions.tsx and public/legacy-site.js so the migration does not remove working behaviour. This compatibility layer is transitional; move the command palette, window manager, app filters, wallpaper gallery and release lookup into focused React components before removing it.
 
-## Deploy with GitHub Pages
-
-The workflow at `.github/workflows/deploy-pages.yml` publishes the repository root whenever a commit is pushed to `main`, and can also be run manually.
-
-In repository settings, open **Pages** and set **Build and deployment → Source** to **GitHub Actions** if it is not already selected. The workflow deploys the site to the repository's GitHub Pages URL.
-
-## Project links
-
-- Website source: https://github.com/Isaacog12/zenova-website
-- Zenova OS source: https://github.com/Isaacog12/zenova-os
-- OS releases: https://github.com/tifebot/zenova-os/releases
-- Issues and feedback: https://github.com/Isaacog12/zenova-os/issues
-
-## Content accuracy
-
-Zenova is under active development. Feature descriptions distinguish project goals from completed functionality. Do not describe experimental builds as stable releases. Update the copy and compatibility notes as verified project milestones are reached.
-
-## License
-
-No license is asserted by this repository. Add a license after deciding how the website source should be reused.
+Official assets are served from public/assets. Zenova remains experimental; distinguish verified functionality from planned or untested features.
