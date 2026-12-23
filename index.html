@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0b0d1a">
-<meta name="description" content="Zenova is a pre-alpha Debian 13 Linux desktop for x86-64 laptops, built around GNOME, original Zenova tools and a guided installer. Explore the source, feature evidence and development status.">
-<meta property="og:title" content="Zenova OS — Experimental Debian Desktop">
-<meta property="og:description" content="A pre-alpha Debian 13 desktop project for x86-64 laptops. See what exists in source, what has been tested and what remains unverified.">
-<meta property="og:image" content="assets/zenova.svg">
-<title>Zenova OS</title>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Zenova OS 0.1 Pre-Alpha is an experimental Debian 13 (Trixie) Linux desktop for x86-64 laptops, built on GNOME Shell, Mutter and Wayland with original Zenova apps, live dock controls, a widget lock screen and a guided installer.">
+<meta property="og:title" content="Zenova OS — Experimental Debian 13 Desktop">
+<meta property="og:description" content="Pre-alpha Debian 13 desktop for x86-64 laptops with GNOME Shell, Zenova Settings, 10 packaged Store apps, 13 official wallpapers and transparent development evidence.">
+<meta property="og:image" content="assets/wallpapers/full/zenova-signature.jpg">
+<title>Zenova OS — A New Era of Computing</title>
 <link rel="icon" href="assets/zenova.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261223">
-<script src="script.js?v=20261223" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261223-2">
+<script src="script.js?v=20261223-2" defer></script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="sr-svg" aria-hidden="true">
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
-<symbol id="i-term" viewBox="0 0 24 24"><path d="m6 8 4 4-4 4M12 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8 3.5-2-.6a6 6 0 0 0-.5-1.2l1-1.8-1.4-1.4-1.8 1a6 6 0 0 0-1.2-.5L13.500 4h-3l-.6 2.500a6 6 0 0 0-1.200.5l-1.800-1L5.500 7.400l1 1.800a6 6 0 0 0-.5 1.200L4 12v.1l2 .6c.1.4.3.8.5 1.200l-1 1.800 1.400 1.400 1.800-1c.4.2.8.4 1.200.5l.6 2.400h3l.6-2.400c.4-.1.800-.3 1.200-.5l1.800 1 1.400-1.400-1-1.800c.2-.4.4-.8.5-1.200z" fill="currentColor"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v6M12 7.500v.1" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><path d="m20 20-4-4m1-5a6 6 0 1 1-12 0 6 6 0 0 1 12 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -27,171 +27,292 @@
 <header class="nav glass">
   <a class="brand" href="#top"><img src="assets/zenova.svg" alt="" width="24" height="24">Zenova</a>
   <nav id="links" aria-label="Main">
-    <a href="#desktop">Preview</a><a href="#features">Features</a><a href="#project-status">Status</a><a href="#applications">Apps</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    <a href="#desktop">Preview</a>
+    <a href="#features">Features</a>
+    <a href="#applications">Apps</a>
+    <a href="#wallpapers">Wallpapers</a>
+    <a href="#project-status">Status</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#faq">FAQ</a>
   </nav>
-  <button class="search-btn" id="open-palette" type="button" aria-label="Search the site"><svg><use href="#i-search"/></svg><kbd>⌘K</kbd></button>
+  <button class="search-btn" id="open-palette" type="button" aria-label="Search the site"><svg aria-hidden="true"><use href="#i-search"/></svg><kbd>⌘K</kbd></button>
   <a class="pill" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">Get builds</a>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
+  <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Zenova OS 0.1 Pre-Alpha · Debian 13 Trixie</p>
   <h1>A thoughtful Linux desktop.<br>Built as one system.</h1>
-  <p class="lead">Zenova is a pre-alpha Debian 13 (Trixie) operating system for x86-64 laptops. Its current desktop foundation is GNOME Shell and Mutter, with original Zenova tools, a macOS-inspired design direction and an installer still undergoing validation.</p>
+  <p class="lead">An experimental x86-64 laptop operating system built on GNOME Shell, Mutter and Wayland—with original Zenova apps, live dock controls, a widget lock screen and a guided free-space installer.</p>
   <div class="actions">
     <a class="btn primary" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">Check build availability</a>
     <a class="btn glass" href="#desktop">Try the desktop</a>
   </div>
-  <div class="release glass" id="release" aria-live="polite"><span class="dot"></span><span id="release-text">Checking the latest build…</span></div>
+  <div class="release glass" id="release" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="release-text">Checking the latest build…</span></div>
 </section>
 
 <section class="stage-wrap" id="desktop" aria-labelledby="demo-title">
   <h2 id="demo-title" class="sr">Interactive desktop concept preview</h2>
-  <div class="laptop"><div class="stage" id="stage" data-wall="1">
+  <div class="laptop"><div class="stage" id="stage" data-wall="zenova-signature">
     <div class="menubar glass-flat">
-      <div><img src="assets/zenova.svg" alt="" width="14" height="14"><b id="app-name">Finder</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
+      <div><img src="assets/zenova.svg" alt="" width="14" height="14"><b id="app-name">Files</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
       <div><span>Wi-Fi</span><span>Battery</span><time id="clock">9:41</time></div>
     </div>
 
     <section class="win glass" id="win-files" hidden aria-label="Files" style="left:6%;top:12%;width:min(440px,88%)">
-      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Files</b></header>
-      <div class="files"><ul class="side"><li class="on">Home</li><li>Documents</li><li>Downloads</li><li>Pictures</li></ul>
-      <ul class="list"><li><svg><use href="#i-folder"/></svg>Projects<small>12 items</small></li><li><svg><use href="#i-folder"/></svg>Documents<small>38 items</small></li><li><svg><use href="#i-folder"/></svg>Downloads<small>7 items</small></li><li><svg><use href="#i-folder"/></svg>Pictures<small>204 items</small></li></ul></div>
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>Zenova Files</b></header>
+      <div class="files"><ul class="side"><li class="on">Home</li><li>Documents</li><li>Downloads</li><li>Music</li><li>Pictures</li></ul>
+      <ul class="list">
+        <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Projects<small>12 items</small></li>
+        <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Documents<small>38 items</small></li>
+        <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Music<small>46 items</small></li>
+        <li><svg aria-hidden="true"><use href="#i-folder"/></svg>Wallpapers<small>13 items</small></li>
+      </ul></div>
     </section>
 
-    <section class="win glass" id="win-term" hidden aria-label="Terminal" style="left:22%;top:26%;width:min(460px,90%)">
-      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Terminal</b></header>
-      <div class="term" id="term"><div id="out"><p>Zenova experimental shell. Type <code>help</code>.</p></div>
-      <form id="term-form" autocomplete="off"><label for="cmd">zenova ~ %</label><input id="cmd" spellcheck="false" autocapitalize="off"></form></div>
-    </section>
-
-    <section class="win glass" id="win-set" hidden aria-label="Settings" style="left:10%;top:18%;width:min(400px,90%)">
-      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>Settings</b></header>
-      <div class="set">
-        <div class="row"><span>Appearance</span><div class="seg" role="group" aria-label="Appearance"><button data-theme="dark" aria-pressed="true">Dark</button><button data-theme="light" aria-pressed="false">Light</button></div></div>
-        <div class="row"><span>Wallpaper</span><div class="swatches" role="group" aria-label="Wallpaper"><button class="w1" data-wall="1" aria-label="Dusk" aria-pressed="true"></button><button class="w2" data-wall="2" aria-label="Lagoon" aria-pressed="false"></button><button class="w3" data-wall="3" aria-label="Ember" aria-pressed="false"></button></div></div>
-        <div class="row"><span>Reduce transparency</span><button class="switch" id="sw-glass" role="switch" aria-checked="false" aria-label="Reduce transparency"></button></div>
+    <section class="win glass" id="win-store" hidden aria-label="Zenova Store" style="left:16%;top:10%;width:min(520px,90%)">
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>Zenova Store</b></header>
+      <div class="mini-store">
+        <div class="mini-store-head"><span>AppStream + Zenova feed</span><small>10 packages</small></div>
+        <ul class="mini-store-list" id="mini-store-list"></ul>
       </div>
     </section>
 
-    <section class="win glass" id="win-about" hidden aria-label="About Zenova" style="left:30%;top:14%;width:min(330px,88%)">
-      <header class="bar"><span class="lights"><button class="l r" aria-label="Close" data-close></button><button class="l y" aria-label="Minimise" data-close></button><button class="l g" aria-label="Zoom" data-zoom></button></span><b>About</b></header>
-      <div class="about"><img src="assets/zenova.svg" alt="" width="64" height="64"><h3>Zenova OS</h3><p>Experimental build<br>Linux foundation, x86-64 target</p><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">Source on GitHub</a></div>
+    <section class="win glass" id="win-notes" hidden aria-label="Zenova Notes" style="left:26%;top:16%;width:min(420px,88%)">
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>Zenova Notes</b></header>
+      <div class="mini-notes">
+        <input id="note-title" type="text" value="Zenova checklist" aria-label="Note title" spellcheck="false">
+        <textarea id="note-body" rows="6" aria-label="Note body" spellcheck="false">- Debian 13 Trixie + GNOME Shell 48
+- Live Dash2Dock Lite settings (1.2.1)
+- Widget lock screen (lockscreen@zenova)
+- 10 packaged Store apps, 13 wallpapers
+- Next gate: ISO build & QEMU boot proof</textarea>
+        <p class="mini-notes-meta">Local preview only · Real app saves to SQLite & exports Markdown</p>
+      </div>
+    </section>
+
+    <section class="win glass" id="win-term" hidden aria-label="Terminal" style="left:22%;top:24%;width:min(470px,90%)">
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>Terminal</b></header>
+      <div class="term" id="term"><div id="out"><p>Zenova OS 0.1 Pre-Alpha concept shell. Type <code>help</code>.</p></div>
+      <form id="term-form" autocomplete="off"><label for="cmd">zenova ~ %</label><input id="cmd" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" enterkeyhint="send"></form></div>
+    </section>
+
+    <section class="win glass" id="win-set" hidden aria-label="Zenova Settings" style="left:10%;top:16%;width:min(430px,90%)">
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>Zenova Settings</b></header>
+      <div class="set">
+        <div class="row"><span>Appearance</span><div class="seg" role="group" aria-label="Appearance"><button type="button" data-theme="dark" aria-pressed="true">Dark</button><button type="button" data-theme="light" aria-pressed="false">Light</button></div></div>
+        <div class="row"><span>Wallpaper</span><div class="swatches" role="group" aria-label="Wallpaper">
+          <button type="button" class="sw-sig" data-wall="zenova-signature" aria-label="Zenova Signature" aria-pressed="true"></button>
+          <button type="button" class="sw-dusk" data-wall="zenova-dusk" aria-label="Zenova Dusk" aria-pressed="false"></button>
+          <button type="button" class="sw-tide" data-wall="zenova-tide-dark" aria-label="Zenova Tide Dark" aria-pressed="false"></button>
+          <button type="button" class="sw-ember" data-wall="zenova-ember-dark" aria-label="Zenova Ember Dark" aria-pressed="false"></button>
+          <button type="button" class="sw-bloom" data-wall="zenova-bloom-dark" aria-label="Zenova Bloom Dark" aria-pressed="false"></button>
+        </div></div>
+        <div class="row"><span>Reduce transparency</span><button class="switch" id="sw-glass" type="button" role="switch" aria-checked="false" aria-label="Reduce transparency"></button></div>
+        <div class="row row-link"><span>More official wallpapers</span><a href="#wallpapers">Browse all 13 ↓</a></div>
+      </div>
+    </section>
+
+    <section class="win glass" id="win-about" hidden aria-label="About Zenova" style="left:30%;top:14%;width:min(340px,88%)">
+      <header class="bar"><span class="lights"><button class="l r" type="button" aria-label="Close" data-close></button><button class="l y" type="button" aria-label="Minimise" data-close></button><button class="l g" type="button" aria-label="Zoom" data-zoom></button></span><b>About Zenova</b></header>
+      <div class="about">
+        <img src="assets/zenova.svg" alt="" width="60" height="60">
+        <h3>Zenova OS 0.1 Pre-Alpha</h3>
+        <p>Debian 13 (Trixie) · amd64<br>GNOME Shell, Mutter &amp; Wayland<br>A New Era of Computing.</p>
+        <div class="about-meta"><span>Settings pkg 1.2.1</span><span>Store 0.2.4</span></div>
+        <a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
     </section>
 
     <nav class="dock glass" id="dock" aria-label="Dock">
-      <button data-open="win-about" data-name="Zenova" aria-label="About Zenova"><img src="assets/zenova.svg" alt="" width="52" height="52"></button>
-      <button data-open="win-files" data-name="Files" aria-label="Files"><img src="assets/icon-files.svg" alt="" width="52" height="52"></button>
-      <button data-open="win-term" data-name="Terminal" aria-label="Terminal"><img src="assets/icon-terminal.svg" alt="" width="52" height="52"></button>
-      <button data-open="win-set" data-name="Settings" aria-label="Settings"><img src="assets/icon-settings.svg" alt="" width="52" height="52"></button>
+      <button type="button" data-open="win-about" data-name="Zenova" aria-label="About Zenova"><img src="assets/zenova.svg" alt="" width="50" height="50"></button>
+      <button type="button" data-open="win-files" data-name="Files" aria-label="Zenova Files"><img src="assets/icons/files.svg" alt="" width="50" height="50"></button>
+      <button type="button" data-open="win-store" data-name="Store" aria-label="Zenova Store"><img src="assets/icons/store.svg" alt="" width="50" height="50"></button>
+      <button type="button" data-open="win-notes" data-name="Notes" aria-label="Zenova Notes"><img src="assets/icons/notes.svg" alt="" width="50" height="50"></button>
+      <button type="button" data-open="win-term" data-name="Terminal" aria-label="Terminal"><img src="assets/icon-terminal.svg" alt="" width="50" height="50"></button>
+      <button type="button" data-open="win-set" data-name="Settings" aria-label="Zenova Settings"><img src="assets/icon-settings.svg" alt="" width="50" height="50"></button>
     </nav>
   </div></div>
   <div class="base" aria-hidden="true"></div>
-  <p class="caption">Interactive website concept only — this is not a screenshot or a booted copy of the current GNOME desktop. Open the demo windows and settings to explore the design direction; actual OS behaviour and appearance must be verified from a future ISO.</p>
+  <p class="caption">Interactive website concept preview using real Zenova icons and official wallpapers—not a screenshot or booted copy of the GNOME desktop. Open Store, Notes, Files, Terminal or Settings to explore.</p>
 </section>
 
 <section class="block" id="features">
   <h2>Built around a real Linux foundation.</h2>
-  <p class="sub">The current source combines a Debian base, a GNOME desktop and a growing set of Zenova-specific utilities. Status labels describe the repository evidence, not a promise that every feature is ready for daily use.</p>
+  <p class="sub">Every component below exists directly in the Zenova OS repository. Labels distinguish what is in source, what has partial runtime verification and what still awaits ISO/QEMU acceptance.</p>
   <div class="bento">
-    <article class="glass tall"><img class="art" src="assets/art-desktop.svg" alt="" width="320" height="170"><span class="tag live">In source</span><h3>GNOME desktop foundation</h3><p>Debian 13 Trixie, GNOME Shell, Mutter, GDM and Wayland form the desktop stack. Dash2Dock Lite, Blur My Shell and AppIndicator configuration shape the intended laptop experience. The finished custom shell is not yet complete or verified in a booted ISO.</p></article>
-    <article class="glass"><img class="art" src="assets/art-install.svg" alt="" width="320" height="170"><span class="tag live">Static checks on earlier revision</span><h3>Guided installer</h3><p>The guided path is designed to use a selected unallocated disk extent, create one new ext4 root partition and reuse the existing EFI System Partition without formatting it. The full install flow has not passed QEMU acceptance.</p></article>
-    <article class="glass"><img class="art" src="assets/art-updates.svg" alt="" width="320" height="170"><span class="tag live">In source</span><h3>Zenova utilities</h3><p>GTK4 Update Manager, Control Centre, searchable Launchpad and a time-aware wallpaper service are present in the source. Runtime behaviour from a built ISO remains unverified.</p></article>
-    <article class="glass wide"><img class="art art-wide" src="assets/art-apps.svg" alt="" width="320" height="170"><span class="tag">Compatibility foundations</span><h3>Applications and compatibility</h3><p>APT and Flatpak application paths are configured. AppImage support packages and optional Wine/Winetricks and Waydroid helpers are in source. This does not guarantee that a particular Windows application, Android app, driver, DRM system or anti-cheat service will work.</p></article>
-  </div>
-</section>
+    <article class="glass tall">
+      <img class="art" src="assets/art-desktop.svg" alt="" width="320" height="170">
+      <span class="tag live">In source</span>
+      <h3>GNOME Shell 48 desktop foundation</h3>
+      <p>Debian 13 (Trixie), GNOME Shell, Mutter, GDM and Wayland (with XWayland for legacy apps) form the base session. Typography uses Inter with pinned WhiteSur icons and WhiteSur cursors. Dash2Dock Lite, Blur My Shell and AppIndicator shape the floating dock and shell baseline.</p>
+      <ul class="detail-list">
+        <li>Time-aware wallpapers (dawn, day, dusk, night)</li>
+        <li>Left-side window controls configured via dconf</li>
+        <li>Custom Zenova Launchpad &amp; Control Center</li>
+      </ul>
+    </article>
 
-<section class="block" id="project-status">
-  <h2>Development status, without the guesswork.</h2>
-  <p class="sub">Zenova is pre-alpha. The repository contains substantial implementation work, but a successful build and boot are still required before the system can be presented as installable or stable.</p>
-  <div class="status-grid">
-    <article class="glass status-card"><span class="tag live">In source</span><h3>OS implementation</h3><p>Debian live-build configuration, GNOME desktop setup, Zenova utilities, package profiles, installer code and security configuration are present in the source repository.</p></article>
-    <article class="glass status-card"><span class="tag">Historical CI evidence</span><h3>Static checks</h3><p>An earlier audited revision passed 17 security checks, 74 installer checks and 36 unit tests. Those results do not prove the current source head or a running OS.</p></article>
-    <article class="glass status-card"><span class="tag">Not yet confirmed</span><h3>Installable ISO</h3><p>The latest project documentation does not record a successful ISO build. Do not treat source files or component packages as an installable OS image.</p></article>
-    <article class="glass status-card"><span class="tag">Not yet confirmed</span><h3>QEMU and hardware tests</h3><p>No passing QEMU boot, installation or installed-system acceptance result is documented. Physical-hardware installation is not validated.</p></article>
-  </div>
-  <div class="evidence glass">
-    <h3>What the evidence labels mean</h3>
-    <p><strong>In source:</strong> code, packages or configuration exist; execution is not proven.</p>
-    <p><strong>Historical CI evidence:</strong> the named checks passed on an earlier commit only.</p>
-    <p><strong>Not yet confirmed:</strong> the required build or runtime acceptance evidence is not available in the current project documentation.</p>
-    <p class="note">This is experimental software. Back up your files, use a disposable virtual machine or spare device, and never use it for sensitive data or a machine you cannot afford to lose.</p>
-    <div class="doc-links">
-      <a href="https://github.com/Isaacog12/zenova-os/blob/main/README.md" target="_blank" rel="noopener">OS README</a>
-      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">Feature and evidence report</a>
-      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/BUILDING.md" target="_blank" rel="noopener">Build instructions</a>
-      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a>
-    </div>
+    <article class="glass">
+      <img class="art" src="assets/art-updates.svg" alt="" width="320" height="170">
+      <span class="tag live">In source · Dec 2026</span>
+      <h3>Lock screen with live widgets</h3>
+      <p>The new <code>lockscreen@zenova</code> extension repositions the GNOME Shell 48 unlock dialog into a macOS-inspired layout with date, battery level and weather widget cards alongside lock-screen notifications.</p>
+    </article>
+
+    <article class="glass">
+      <img class="art" src="assets/art-install.svg" alt="" width="320" height="170">
+      <span class="tag verified">Schema verified</span>
+      <h3>Zenova Settings &amp; live Dock controls</h3>
+      <p>Packaged as <code>zenova-dock-performance</code> <span class="num">1.2.1</span>, the GTK 4 Control Center organizes settings into a searchable macOS-style sidebar (including Google Account via GNOME Online Accounts) with live Dash2Dock Lite controls—position, icon size, magnification, bounce, spacing, padding, autohide and Trash. Unsupported pages explicitly state they are not yet available.</p>
+    </article>
+
+    <article class="glass wide wide-split">
+      <div>
+        <img class="art art-wide" src="assets/art-apps.svg" alt="" width="320" height="170">
+      </div>
+      <div>
+        <span class="tag">Static checks on earlier revision</span>
+        <h3>Guided installer, Update Manager &amp; security baseline</h3>
+        <p>The guided installer inspects GPT disks and unallocated extents, validates the existing EFI System Partition without formatting it, and prepares one new ext4 root partition (with a separate manual Calamares option). The GTK 4 Update Manager (<span class="num">1.0.9</span>) targets <code>Isaacog12/zenova-os</code> with Debian version ordering and SHA-256 verification before requesting admin approval.</p>
+        <p class="sub-note">Security baseline in source: AppArmor enabled, <code>firewalld</code> public zone dropping unmatched inbound traffic, signed APT metadata requirements, Debian security-only unattended updates with auto-reboot disabled, and no telemetry by default. Full QEMU disk-write acceptance has not yet passed.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="block" id="applications">
-  <h2>Applications and software sources.</h2>
-  <p class="sub">The project is building toward a familiar Linux application experience while keeping optional compatibility layers clearly separate from native support.</p>
-  <div class="bento">
-    <article class="glass"><span class="tag live">Configured in source</span><h3>APT and Debian packages</h3><p>Native Debian packages are the primary system delivery foundation. A public APT archive publishing model and signed metadata are documented, but the archive must not be treated as an active update channel until a signed release is published and independently verified.</p></article>
-    <article class="glass"><span class="tag live">Configured in source</span><h3>Flatpak</h3><p>Flatpak integration and the GNOME Software plugin path are included in the package configuration. Installation has not yet been tested from a successful ISO.</p></article>
-    <article class="glass"><span class="tag">Foundation in source</span><h3>AppImage</h3><p>FUSE and compatibility packages are included as a support foundation. Actual AppImage execution has not been validated.</p></article>
-    <article class="glass"><span class="tag">Optional helpers</span><h3>Windows and Android apps</h3><p>Optional Wine/Winetricks and Waydroid setup helpers exist. Compatibility depends on the application, kernel, graphics stack and hardware; neither is guaranteed.</p></article>
+  <div class="section-head">
+    <div>
+      <h2>The Zenova app suite.</h2>
+      <p class="sub">The <code>zenova-store</code> repository packages <span class="num">10</span> native Python 3, GTK 4 and Libadwaita applications—from the Store itself to offline Notes, Music, Wallpapers, Battery, Data Saver and Recovery.</p>
+    </div>
+    <div class="filter-bar" role="tablist" aria-label="Filter applications" id="app-filters">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">All <span class="num">10</span></button>
+      <button type="button" role="tab" aria-selected="false" data-filter="core">Core</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="media">Media</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="utilities">Utilities</button>
+    </div>
   </div>
-  <h3 class="apps-heading">Zenova desktop applications</h3>
-  <p class="sub">The Store repository documents three separately packaged desktop applications. They are under development; this is not a claim that they are already installable on a released Zenova image.</p>
-  <div class="bento">
-    <article class="glass"><span class="tag">In development</span><h3>Zenova Store</h3><p>A GTK 4 and Libadwaita desktop app store. The initial discovery experience is based on AppStream metadata; package transactions are gated on target-system compatibility and safety checks.</p></article>
-    <article class="glass"><span class="tag">In development</span><h3>Zenova Files</h3><p>A native file manager with folder navigation, in-folder search, copy, cut, paste, rename, new-folder creation, default-app opening and Trash integration.</p></article>
-    <article class="glass"><span class="tag">In development</span><h3>Zenova Browser</h3><p>A WebKitGTK-based browser with tabs, address and search navigation, bookmarks, history, downloads and ephemeral private tabs.</p></article>
-    <article class="glass"><span class="tag">In development</span><h3>Zenova Music</h3><p>A local music library and player using GStreamer, with favourites and playlists. It indexes user-selected folders and does not move or modify original audio files.</p></article>
+
+  <div class="app-grid" id="app-grid"></div>
+
+  <h3 class="apps-heading">Software sources &amp; compatibility layers</h3>
+  <div class="sources-grid">
+    <article class="glass source-card"><span class="tag live">In source</span><h3>APT &amp; Debian packages</h3><p>Primary system delivery path. Signed Zenova APT publishing is documented; treat the archive as inactive until a signed release is published and verified.</p></article>
+    <article class="glass source-card"><span class="tag live">In source</span><h3>Flatpak</h3><p>Included with the GNOME Software Flatpak plugin in the package profile. Runtime installation awaits a successful ISO boot test.</p></article>
+    <article class="glass source-card"><span class="tag">Foundation</span><h3>AppImage</h3><p>FUSE (<code>fuse3</code>, <code>libfuse2t64</code>) compatibility packages are included. Runtime execution has not yet been validated.</p></article>
+    <article class="glass source-card"><span class="tag">Optional helpers</span><h3>Windows &amp; Android</h3><p>Optional Wine/Winetricks and Waydroid helper scripts exist in <code>scripts/</code>. Compatibility is app- and hardware-dependent; drivers, DRM and anti-cheat are not guaranteed.</p></article>
   </div>
+
   <div class="doc-links">
-    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Zenova Store and desktop apps source</a>
+    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Zenova Store source</a>
     <a href="https://github.com/Isaacog12/zenova-apt" target="_blank" rel="noopener">Zenova APT archive source</a>
-    <a href="https://isaacog12.github.io/zenova-apt/apt" target="_blank" rel="noopener">Documented APT archive endpoint</a>
+    <a href="https://isaacog12.github.io/zenova-apt/apt" target="_blank" rel="noopener">Documented APT endpoint</a>
     <a href="https://github.com/Isaacog12/zenova-updates" target="_blank" rel="noopener">Zenova update infrastructure</a>
   </div>
-</section><section class="block" id="hardware">
+</section>
+
+<section class="block" id="wallpapers">
+  <div class="section-head">
+    <div>
+      <h2>13 official wallpapers.</h2>
+      <p class="sub">Direct from <code>zenova-store/gallery-content</code> (1920×1080). Select any wallpaper to apply it to the interactive desktop preview above.</p>
+    </div>
+    <div class="filter-bar" role="tablist" aria-label="Filter wallpapers" id="wall-filters">
+      <button type="button" role="tab" aria-selected="true" data-wfilter="all">All <span class="num">13</span></button>
+      <button type="button" role="tab" aria-selected="false" data-wfilter="Signature">Signature</button>
+      <button type="button" role="tab" aria-selected="false" data-wfilter="Time of day">Time of day</button>
+      <button type="button" role="tab" aria-selected="false" data-wfilter="Scenes">Scenes</button>
+    </div>
+  </div>
+  <div class="wall-grid" id="wall-grid"></div>
+</section>
+
+<section class="block" id="project-status">
+  <h2>Development status, without the guesswork.</h2>
+  <p class="sub">Zenova is 0.1 pre-alpha. Substantial implementation exists across the OS and Store repositories, while build and runtime acceptance gates remain open.</p>
+  <div class="status-grid">
+    <article class="glass status-card"><span class="tag live">In source</span><h3>OS &amp; Store implementation</h3><p>Debian 13 live-build config, GNOME Shell 48 setup, <code>lockscreen@zenova</code>, Control Center <span class="num">1.2.1</span>, Update Manager <span class="num">1.0.9</span>, guided installer, Launchpad, wallpaper service and <span class="num">10</span> Store app packages are in source.</p></article>
+    <article class="glass status-card"><span class="tag verified">Runtime verified (partial)</span><h3>Dash2Dock Lite schema</h3><p>On 20 Dec 2026 an installed Zenova system confirmed the <code>org.gnome.shell.extensions.dash2dock-lite</code> schema keys and live reaction callbacks wired into Control Center.</p></article>
+    <article class="glass status-card"><span class="tag">Historical CI evidence</span><h3>Static checks on earlier commit</h3><p>Historical commit <code>dabc781…</code> passed <span class="num">17</span> security checks, <span class="num">74</span> installer checks, the WhiteSur icon validator and <span class="num">36</span> unit tests. Those results do not prove the current head or a booted OS.</p></article>
+    <article class="glass status-card"><span class="tag">Not yet confirmed</span><h3>ISO build, QEMU &amp; hardware</h3><p>Current OS documentation records no successful reproducible ISO build, QEMU boot/install acceptance or physical-hardware validation matrix yet.</p></article>
+  </div>
+  <div class="evidence glass">
+    <h3>What the evidence labels mean</h3>
+    <p><strong>In source:</strong> code, package manifest or configuration exists; execution in a fresh ISO is not proven.</p>
+    <p><strong>Runtime verified (partial):</strong> the specific schema or behavior was inspected on a real installed system, not yet across a full clean ISO acceptance suite.</p>
+    <p><strong>Historical CI evidence:</strong> the named static checks passed on an earlier commit only.</p>
+    <p><strong>Not yet confirmed:</strong> required build or acceptance evidence is not yet published in the OS docs.</p>
+    <p class="note">Experimental software: back up your files, use a disposable VM or spare device, and never use it for sensitive data or a machine you cannot afford to lose.</p>
+    <div class="doc-links">
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/README.md" target="_blank" rel="noopener">OS README</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">Feature &amp; evidence report</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/CONTROL-CENTER.md" target="_blank" rel="noopener">Control Center record</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/SECURITY.md" target="_blank" rel="noopener">Security baseline</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/BUILDING.md" target="_blank" rel="noopener">Build instructions</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="hardware">
   <h2>Hardware support.</h2>
-  <p class="sub">The current target is x86-64 laptops. Hardware compatibility is not established until the ISO boots and the relevant devices are tested.</p>
+  <p class="sub">Initial target from <code>docs/HARDWARE.md</code>: x86-64 laptops with at least 4&nbsp;GB RAM and 20&nbsp;GiB free disk space. Support is not claimed until a repeatable boot and suspend/resume matrix passes.</p>
   <div class="table glass" role="table" aria-label="Hardware status">
-    <div role="row"><b role="cell">Architecture</b><span role="cell">x86-64 / amd64</span><span class="tag">Target</span></div>
-    <div role="row"><b role="cell">Desktop session</b><span role="cell">GNOME Shell, Mutter, GDM and Wayland configuration</span><span class="tag">In source</span></div>
-    <div role="row"><b role="cell">Graphics and display</b><span role="cell">Driver coverage and display behaviour not validated on a booted ISO</span><span class="tag">Unverified</span></div>
-    <div role="row"><b role="cell">Wi-Fi, audio and trackpad</b><span role="cell">Device-specific support must be tested</span><span class="tag">Unverified</span></div>
+    <div role="row"><b role="cell">Architecture &amp; firmware</b><span role="cell">x86-64 / amd64 · UEFI primary (legacy BIOS planned later)</span><span class="tag">Target</span></div>
+    <div role="row"><b role="cell">Minimum dev target</b><span role="cell">4&nbsp;GB RAM or more, integrated graphics, 20&nbsp;GiB free space (unmeasured)</span><span class="tag">Target</span></div>
+    <div role="row"><b role="cell">Graphics &amp; display</b><span role="cell">Intel, AMD, open NVIDIA and llvmpipe fallback; fractional scaling matrix</span><span class="tag">Unverified</span></div>
+    <div role="row"><b role="cell">Laptop hardware</b><span role="cell">Wi-Fi, Bluetooth, audio, webcam, touchpad, suspend/resume, battery</span><span class="tag">Unverified</span></div>
     <div role="row"><b role="cell">ARM devices</b><span role="cell">Not part of the current amd64 target</span><span class="tag">Unsupported</span></div>
   </div>
-  <p class="note">Do not install on your primary machine. The guided installer has not yet passed a complete QEMU disk-write and installed-boot acceptance test.</p>
+  <p class="note">After booting a dev image, <code>bash scripts/zenova-hardware-report.sh</code> generates a local report while omitting MAC/IP addresses, Wi-Fi names, disk UUIDs and serial numbers.</p>
 </section>
 
 <section class="block" id="roadmap">
-  <h2>The next engineering gates.</h2>
-  <p class="sub">The roadmap follows the dependencies documented by the OS project: build first, prove the image boots, then expand hardware and release confidence.</p>
+  <h2>The engineering gates.</h2>
+  <p class="sub">Derived from <code>docs/ROADMAP.md</code> milestones M0 through M5: validate source, prove the image boots, protect user disks, then expand updates and hardware coverage.</p>
   <ol class="road">
-    <li class="now glass"><h3>Current source validation</h3><p>Synchronise the active source, run the current validators and resolve any failures before adding more features.</p><span class="tag live">Current gate</span></li>
-    <li class="glass"><h3>Build the ISO</h3><p>Produce a reproducible Debian 13 x86-64 image and audit the generated artifact.</p><span class="tag">Next</span></li>
-    <li class="glass"><h3>QEMU acceptance</h3><p>Boot the live image, exercise the installer on disposable virtual disks and verify the installed system boots.</p><span class="tag">Required</span></li>
-    <li class="glass"><h3>Hardware and release</h3><p>Test real devices, close safety gaps, publish evidence and only then work toward a stable release.</p><span class="tag">Later</span></li>
+    <li class="now glass"><span class="step-k">M0</span><h3>Platform &amp; CI</h3><p>Complete runner validation on the active head, build a reproducible Debian 13 ISO and boot it in QEMU/OVMF.</p><span class="tag live">Current gate</span></li>
+    <li class="glass"><span class="step-k">M1</span><h3>Zenova shell</h3><p>Finish translucent menu bar, Launchpad paging, Control Center polish, traffic-light chrome and frame-pacing checks.</p><span class="tag">In progress</span></li>
+    <li class="glass"><span class="step-k">M2–M3</span><h3>Setup &amp; dual-boot</h3><p>Brand Setup Assistant, verify NTFS/EFI byte preservation, UEFI/BIOS boot entries and Secure Boot guidance in QEMU.</p><span class="tag">Required</span></li>
+    <li class="glass"><span class="step-k">M4–M5</span><h3>Updates &amp; release</h3><p>Signed Zenova APT channel, Btrfs/Snapper rollback, hardware matrix, SBOM and signed release images.</p><span class="tag">Later</span></li>
   </ol>
 </section>
 
 <section class="block faq" id="faq">
   <h2>Questions.</h2>
-  <details class="glass"><summary>Is Zenova ready for daily use?</summary><p>No. Zenova is pre-alpha. There is no documented successful ISO build, QEMU boot or complete installation acceptance yet.</p></details>
-  <details class="glass"><summary>What is Zenova built on?</summary><p>The current source targets Debian 13 Trixie for amd64 and uses GNOME Shell, Mutter, GDM and Wayland as its desktop foundation.</p></details>
-  <details class="glass"><summary>Does the website preview show the actual OS?</summary><p>No. The interactive desktop above is a website concept demo. It is not a screenshot or a running copy of the current GNOME desktop.</p></details>
-  <details class="glass"><summary>Can I install Zenova beside Windows?</summary><p>The guided installer is designed to use unallocated space and preserve the existing EFI partition. However, the full installer has not passed QEMU runtime acceptance. Do not use it on a physical disk.</p></details>
-  <details class="glass"><summary>Can I run Windows and Android apps?</summary><p>Optional Wine/Winetricks and Waydroid helpers are present in source. Actual compatibility is application- and hardware-dependent and has not been validated as a general feature.</p></details>
-  <details class="glass"><summary>Is Zenova secure enough for sensitive data?</summary><p>No. It is experimental software and must not be used for sensitive data. Read the published threat model and feature evidence before evaluating it.</p></details>
-  <details class="glass"><summary>Where can I follow development or report a problem?</summary><p>Read the <a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">OS source</a>, check the <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">issue tracker</a>, or review the <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">feature evidence report</a>.</p></details>
+  <details class="glass"><summary>Is Zenova ready for daily use?</summary><p>No. Zenova OS 0.1 is pre-alpha. No reproducible ISO build, complete QEMU boot/install acceptance or physical-hardware matrix is documented as passed yet.</p></details>
+  <details class="glass"><summary>What is Zenova built on?</summary><p>Debian 13 (Trixie) for amd64, using GNOME Shell 48, Mutter, GDM and Wayland (with XWayland for legacy apps), Inter typography, and pinned WhiteSur icons and cursors.</p></details>
+  <details class="glass"><summary>Does the website preview show the real OS?</summary><p>No. The interactive desktop preview uses real Zenova app icons and official 1080p wallpapers, but it is a website concept demo—not a screenshot or running GNOME session.</p></details>
+  <details class="glass"><summary>Which Zenova apps exist today?</summary><p>The <code>zenova-store</code> repo packages 10 GTK 4 / Libadwaita apps: Store (0.2.4), Files (0.3.0), Browser (0.2.0), Music (0.2.1), Notes (1.0.2), Gallery (0.2.2), Battery (0.1.2), Data Saver (0.1.2), Recovery (0.1.2) and the Hello test package (0.1.1).</p></details>
+  <details class="glass"><summary>Can I install Zenova beside Windows?</summary><p>The guided installer is designed to create one ext4 root partition inside unallocated space while reusing the existing EFI System Partition without formatting it. Full QEMU runtime acceptance has not passed—do not run it on a physical disk yet.</p></details>
+  <details class="glass"><summary>Can I run Windows and Android apps?</summary><p>Optional Wine/Winetricks and Waydroid helper scripts exist in source. Compatibility depends on the application, kernel, graphics stack and hardware; it is not guaranteed.</p></details>
+  <details class="glass"><summary>Where can I follow development or report issues?</summary><p>Explore <a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">zenova-os</a>, <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">zenova-store</a>, the <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">issue tracker</a>, or the <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">feature evidence report</a>.</p></details>
 </section>
 </main>
 
 <footer class="foot">
-  <span>© <span id="year"></span> Zenova OS Project</span>
-  <span><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">OS source</a><a href="https://github.com/Tifebot/zenova-os" target="_blank" rel="noopener">Mirror</a><a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">Feedback</a><a href="https://github.com/Isaacog12/zenova-website" target="_blank" rel="noopener">Website source</a></span>
+  <span>© <span id="year"></span> Zenova OS Project · A New Era of Computing.</span>
+  <span>
+    <a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">OS source</a>
+    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Store source</a>
+    <a href="https://github.com/Tifebot/zenova-os" target="_blank" rel="noopener">Mirror</a>
+    <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">Feedback</a>
+    <a href="https://github.com/Isaacog12/zenova-website" target="_blank" rel="noopener">Website source</a>
+  </span>
 </footer>
 
+<div class="toast glass" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+  <span id="toast-text">Wallpaper applied</span>
+  <a href="#desktop" id="toast-link">View preview</a>
+</div>
+
 <div class="palette-bg" id="palette" hidden>
-  <div class="palette glass" role="dialog" aria-modal="true" aria-label="Search">
-    <input id="pq" placeholder="Search Zenova" autocomplete="off" spellcheck="false" aria-label="Search">
-    <ul id="plist"></ul>
+  <div class="palette glass" role="dialog" aria-modal="true" aria-label="Search Zenova">
+    <input id="pq" type="text" placeholder="Search Zenova apps, wallpapers, docs…" autocomplete="off" spellcheck="false" aria-label="Search" enterkeyhint="go">
+    <ul id="plist" role="listbox"></ul>
   </div>
 </div>
 </body>
