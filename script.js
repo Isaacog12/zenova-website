@@ -108,8 +108,8 @@ $$("#wall-filters button").forEach(btn=>btn.addEventListener("click",()=>{
   wallCards.forEach(c=>{c.hidden=f!=="all"&&c.dataset.wcat!==f});
 }));
 
-// Latest installable ISO across the two maintained source mirrors
-const releaseRepos=["Isaacog12/zenova-os","Tifebot/zenova-os"];
+// Latest installable ISO from the Zenova build releases page
+const releaseRepos=["tifebot/zenova-os"];
 Promise.all(releaseRepos.map(async repo=>{
   const response=await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`);
   if(!response.ok)throw new Error(`Release lookup failed for ${repo}`);
@@ -123,7 +123,7 @@ Promise.all(releaseRepos.map(async repo=>{
   const a=document.createElement("a");a.href=release.html_url;a.target="_blank";a.rel="noopener";a.textContent=release.name||release.tag_name;
   el.replaceChildren(`Latest ${release.prerelease?"experimental ":""}ISO: `,a,` · ${release.sourceRepo} · ${new Date(release.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`);
 }).catch(()=>{
-  $("#release-text").textContent="Check the OS repositories for current image and build availability: "+releaseRepos.join(" / ");
+  $("#release-text").textContent="Check the build page for current image and build availability: https://github.com/tifebot/zenova-os/releases";
 });
 
 // Shortcut label
@@ -217,7 +217,7 @@ const items=[
   ["Open Zenova Files preview","app:win-files"],
   ["Open Terminal preview","app:win-term"],
   ["Open Zenova Settings preview","app:win-set"],
-  ["Check ISO releases","https://github.com/Isaacog12/zenova-os/releases"],
+  ["Check ISO releases","https://github.com/tifebot/zenova-os/releases"],
   ["OS source (Isaacog12)","https://github.com/Isaacog12/zenova-os"],
   ["Zenova Store source","https://github.com/Isaacog12/zenova-store"],
   ["Control Center record","https://github.com/Isaacog12/zenova-os/blob/main/docs/CONTROL-CENTER.md"],

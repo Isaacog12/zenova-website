@@ -31,7 +31,7 @@ In repository settings, open **Pages** and set **Build and deployment → Source
 
 - Website source: https://github.com/Isaacog12/zenova-website
 - Zenova OS source: https://github.com/Isaacog12/zenova-os
-- OS releases: https://github.com/Isaacog12/zenova-os/releases
+- OS releases: https://github.com/tifebot/zenova-os/releases
 - Issues and feedback: https://github.com/Isaacog12/zenova-os/issues
 
 ## Content accuracy
