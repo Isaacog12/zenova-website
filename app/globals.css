@@ -226,7 +226,7 @@ h1{
   border-radius:4px;
   overflow:hidden;
   background-color:#0e1226;
-  background-image:url(assets/wallpapers/full/zenova-signature.jpg);
+  background-image:url(/assets/wallpapers/full/zenova-signature.jpg);
   background-size:cover;
   background-position:center;
   transition:background-image 280ms ease;
