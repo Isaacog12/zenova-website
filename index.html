@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d1a">
-<meta name="description" content="Zenova is an experimental Linux-based operating system for laptops, built around a calm, consistent desktop.">
-<meta property="og:title" content="Zenova OS">
-<meta property="og:description" content="An experimental desktop operating system for laptops.">
+<meta name="description" content="Zenova is a pre-alpha Debian 13 Linux desktop for x86-64 laptops, built around GNOME, original Zenova tools and a guided installer. Explore the source, feature evidence and development status.">
+<meta property="og:title" content="Zenova OS — Experimental Debian Desktop">
+<meta property="og:description" content="A pre-alpha Debian 13 desktop project for x86-64 laptops. See what exists in source, what has been tested and what remains unverified.">
 <meta property="og:image" content="assets/zenova.svg">
 <title>Zenova OS</title>
 <link rel="icon" href="assets/zenova.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261222">
-<script src="script.js?v=20261222" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261223">
+<script src="script.js?v=20261223" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,7 +27,7 @@
 <header class="nav glass">
   <a class="brand" href="#top"><img src="assets/zenova.svg" alt="" width="24" height="24">Zenova</a>
   <nav id="links" aria-label="Main">
-    <a href="#desktop">Desktop</a><a href="#features">Features</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    <a href="#desktop">Preview</a><a href="#features">Features</a><a href="#project-status">Status</a><a href="#applications">Apps</a><a href="#hardware">Hardware</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
   </nav>
   <button class="search-btn" id="open-palette" type="button" aria-label="Search the site"><svg><use href="#i-search"/></svg><kbd>⌘K</kbd></button>
   <a class="pill" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">Get builds</a>
@@ -35,17 +35,17 @@
 
 <main id="main">
 <section class="hero" id="top">
-  <h1>The laptop OS<br>that stays out of your way.</h1>
-  <p class="lead">Zenova is an experimental Linux-based operating system with a consistent, Mac-inspired desktop. It is in active development and not yet a stable release.</p>
+  <h1>A thoughtful Linux desktop.<br>Built as one system.</h1>
+  <p class="lead">Zenova is a pre-alpha Debian 13 (Trixie) operating system for x86-64 laptops. Its current desktop foundation is GNOME Shell and Mutter, with original Zenova tools, a macOS-inspired design direction and an installer still undergoing validation.</p>
   <div class="actions">
-    <a class="btn primary" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">View experimental builds</a>
+    <a class="btn primary" href="https://github.com/Isaacog12/zenova-os/releases" target="_blank" rel="noopener">Check build availability</a>
     <a class="btn glass" href="#desktop">Try the desktop</a>
   </div>
   <div class="release glass" id="release" aria-live="polite"><span class="dot"></span><span id="release-text">Checking the latest build…</span></div>
 </section>
 
 <section class="stage-wrap" id="desktop" aria-labelledby="demo-title">
-  <h2 id="demo-title" class="sr">Interactive desktop preview</h2>
+  <h2 id="demo-title" class="sr">Interactive desktop concept preview</h2>
   <div class="laptop"><div class="stage" id="stage" data-wall="1">
     <div class="menubar glass-flat">
       <div><img src="assets/zenova.svg" alt="" width="14" height="14"><b id="app-name">Finder</b><span>File</span><span>Edit</span><span>View</span><span>Window</span></div>
@@ -86,55 +86,97 @@
     </nav>
   </div></div>
   <div class="base" aria-hidden="true"></div>
-  <p class="caption">A working preview. Open apps from the dock, drag windows by their title bar on larger screens, and change the look in Settings.</p>
+  <p class="caption">Interactive website concept only — this is not a screenshot or a booted copy of the current GNOME desktop. Open the demo windows and settings to explore the design direction; actual OS behaviour and appearance must be verified from a future ISO.</p>
 </section>
 
 <section class="block" id="features">
-  <h2>Designed as one system.</h2>
-  <p class="sub">What Zenova is aiming for, and where each part stands today.</p>
+  <h2>Built around a real Linux foundation.</h2>
+  <p class="sub">The current source combines a Debian base, a GNOME desktop and a growing set of Zenova-specific utilities. Status labels describe the repository evidence, not a promise that every feature is ready for daily use.</p>
   <div class="bento">
-    <article class="glass tall"><img class="art" src="assets/art-desktop.svg" alt="" width="320" height="170"><span class="tag live">In development</span><h3>A desktop with one design language</h3><p>Menu bar, dock, windows and settings that look and behave the same everywhere, with translucent materials that pick up your wallpaper.</p></article>
-    <article class="glass"><img class="art" src="assets/art-install.svg" alt="" width="320" height="170"><span class="tag live">In development</span><h3>Install next to Windows</h3><p>An installer that boots straight into setup and uses a free partition, leaving your existing system alone.</p></article>
-    <article class="glass"><img class="art" src="assets/art-updates.svg" alt="" width="320" height="170"><span class="tag">Planned</span><h3>Built-in updates</h3><p>System and app updates delivered from one place.</p></article>
-    <article class="glass wide"><img class="art art-wide" src="assets/art-apps.svg" alt="" width="320" height="170"><span class="tag">Planned</span><h3>More apps, over time</h3><p>Linux applications first. Support for Windows and Android apps is a long-term goal and is not available in current builds.</p></article>
+    <article class="glass tall"><img class="art" src="assets/art-desktop.svg" alt="" width="320" height="170"><span class="tag live">In source</span><h3>GNOME desktop foundation</h3><p>Debian 13 Trixie, GNOME Shell, Mutter, GDM and Wayland form the desktop stack. Dash2Dock Lite, Blur My Shell and AppIndicator configuration shape the intended laptop experience. The finished custom shell is not yet complete or verified in a booted ISO.</p></article>
+    <article class="glass"><img class="art" src="assets/art-install.svg" alt="" width="320" height="170"><span class="tag live">Static checks on earlier revision</span><h3>Guided installer</h3><p>The guided path is designed to use a selected unallocated disk extent, create one new ext4 root partition and reuse the existing EFI System Partition without formatting it. The full install flow has not passed QEMU acceptance.</p></article>
+    <article class="glass"><img class="art" src="assets/art-updates.svg" alt="" width="320" height="170"><span class="tag live">In source</span><h3>Zenova utilities</h3><p>GTK4 Update Manager, Control Centre, searchable Launchpad and a time-aware wallpaper service are present in the source. Runtime behaviour from a built ISO remains unverified.</p></article>
+    <article class="glass wide"><img class="art art-wide" src="assets/art-apps.svg" alt="" width="320" height="170"><span class="tag">Compatibility foundations</span><h3>Applications and compatibility</h3><p>APT and Flatpak application paths are configured. AppImage support packages and optional Wine/Winetricks and Waydroid helpers are in source. This does not guarantee that a particular Windows application, Android app, driver, DRM system or anti-cheat service will work.</p></article>
   </div>
 </section>
 
-<section class="block" id="hardware">
-  <h2>Made for laptops.</h2>
-  <p class="sub">Support depends on your processor, graphics, Wi-Fi and the build you test.</p>
-  <div class="table glass" role="table" aria-label="Hardware status">
-    <div role="row"><b role="cell">Architecture</b><span role="cell">x86-64</span><span class="tag" role="cell">Target</span></div>
-    <div role="row"><b role="cell">Graphics and display</b><span role="cell">Driver coverage varies by device</span><span class="tag live" role="cell">Testing</span></div>
-    <div role="row"><b role="cell">Wi-Fi, audio, trackpad</b><span role="cell">Depends on the hardware</span><span class="tag live" role="cell">Testing</span></div>
-    <div role="row"><b role="cell">ARM devices</b><span role="cell">Not supported</span><span class="tag" role="cell">Not planned</span></div>
+<section class="block" id="project-status">
+  <h2>Development status, without the guesswork.</h2>
+  <p class="sub">Zenova is pre-alpha. The repository contains substantial implementation work, but a successful build and boot are still required before the system can be presented as installable or stable.</p>
+  <div class="status-grid">
+    <article class="glass status-card"><span class="tag live">In source</span><h3>OS implementation</h3><p>Debian live-build configuration, GNOME desktop setup, Zenova utilities, package profiles, installer code and security configuration are present in the source repository.</p></article>
+    <article class="glass status-card"><span class="tag">Historical CI evidence</span><h3>Static checks</h3><p>An earlier audited revision passed 17 security checks, 74 installer checks and 36 unit tests. Those results do not prove the current source head or a running OS.</p></article>
+    <article class="glass status-card"><span class="tag">Not yet confirmed</span><h3>Installable ISO</h3><p>The latest project documentation does not record a successful ISO build. Do not treat source files or component packages as an installable OS image.</p></article>
+    <article class="glass status-card"><span class="tag">Not yet confirmed</span><h3>QEMU and hardware tests</h3><p>No passing QEMU boot, installation or installed-system acceptance result is documented. Physical-hardware installation is not validated.</p></article>
   </div>
-  <p class="note">Back up your files before testing an experimental build, and avoid installing on a machine that holds important data.</p>
+  <div class="evidence glass">
+    <h3>What the evidence labels mean</h3>
+    <p><strong>In source:</strong> code, packages or configuration exist; execution is not proven.</p>
+    <p><strong>Historical CI evidence:</strong> the named checks passed on an earlier commit only.</p>
+    <p><strong>Not yet confirmed:</strong> the required build or runtime acceptance evidence is not available in the current project documentation.</p>
+    <p class="note">This is experimental software. Back up your files, use a disposable virtual machine or spare device, and never use it for sensitive data or a machine you cannot afford to lose.</p>
+    <div class="doc-links">
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/README.md" target="_blank" rel="noopener">OS README</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">Feature and evidence report</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/BUILDING.md" target="_blank" rel="noopener">Build instructions</a>
+      <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener">Threat model</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="applications">
+  <h2>Applications and software sources.</h2>
+  <p class="sub">The project is building toward a familiar Linux application experience while keeping optional compatibility layers clearly separate from native support.</p>
+  <div class="bento">
+    <article class="glass"><span class="tag live">Configured in source</span><h3>APT and Debian packages</h3><p>Native Debian packages are the primary system and application delivery foundation. Signed APT verification is part of the documented configuration.</p></article>
+    <article class="glass"><span class="tag live">Configured in source</span><h3>Flatpak</h3><p>Flatpak integration and the GNOME Software plugin path are included in the package configuration. Installation has not yet been tested from a successful ISO.</p></article>
+    <article class="glass"><span class="tag">Foundation in source</span><h3>AppImage</h3><p>FUSE and compatibility packages are included as a support foundation. Actual AppImage execution has not been validated.</p></article>
+    <article class="glass"><span class="tag">Optional helpers</span><h3>Windows and Android apps</h3><p>Optional Wine/Winetricks and Waydroid setup helpers exist. Compatibility depends on the application, kernel, graphics stack and hardware; neither is guaranteed.</p></article>
+  </div>
+  <div class="doc-links">
+    <a href="https://github.com/Isaacog12/zenova-store" target="_blank" rel="noopener">Zenova Store source</a>
+    <a href="https://github.com/Isaacog12/zenova-apt" target="_blank" rel="noopener">Zenova APT repository</a>
+    <a href="https://github.com/Isaacog12/zenova-updates" target="_blank" rel="noopener">Zenova update infrastructure</a>
+  </div>
+</section><section class="block" id="hardware">
+  <h2>Hardware support.</h2>
+  <p class="sub">The current target is x86-64 laptops. Hardware compatibility is not established until the ISO boots and the relevant devices are tested.</p>
+  <div class="table glass" role="table" aria-label="Hardware status">
+    <div role="row"><b role="cell">Architecture</b><span role="cell">x86-64 / amd64</span><span class="tag">Target</span></div>
+    <div role="row"><b role="cell">Desktop session</b><span role="cell">GNOME Shell, Mutter, GDM and Wayland configuration</span><span class="tag">In source</span></div>
+    <div role="row"><b role="cell">Graphics and display</b><span role="cell">Driver coverage and display behaviour not validated on a booted ISO</span><span class="tag">Unverified</span></div>
+    <div role="row"><b role="cell">Wi-Fi, audio and trackpad</b><span role="cell">Device-specific support must be tested</span><span class="tag">Unverified</span></div>
+    <div role="row"><b role="cell">ARM devices</b><span role="cell">Not part of the current amd64 target</span><span class="tag">Unsupported</span></div>
+  </div>
+  <p class="note">Do not install on your primary machine. The guided installer has not yet passed a complete QEMU disk-write and installed-boot acceptance test.</p>
 </section>
 
 <section class="block" id="roadmap">
-  <h2>Roadmap.</h2>
+  <h2>The next engineering gates.</h2>
+  <p class="sub">The roadmap follows the dependencies documented by the OS project: build first, prove the image boots, then expand hardware and release confidence.</p>
   <ol class="road">
-    <li class="now glass"><h3>Core system</h3><p>Bootable images, the installer and the desktop foundations.</p><span class="tag live">In development</span></li>
-    <li class="glass"><h3>Hardware confidence</h3><p>Wider laptop testing and driver coverage.</p><span class="tag">Next</span></li>
-    <li class="glass"><h3>Updates and apps</h3><p>Reliable system updates and an app store experience.</p><span class="tag">Planned</span></li>
-    <li class="glass"><h3>Public release</h3><p>Documentation and testing before a stable milestone.</p><span class="tag">Planned</span></li>
+    <li class="now glass"><h3>Current source validation</h3><p>Synchronise the active source, run the current validators and resolve any failures before adding more features.</p><span class="tag live">Current gate</span></li>
+    <li class="glass"><h3>Build the ISO</h3><p>Produce a reproducible Debian 13 x86-64 image and audit the generated artifact.</p><span class="tag">Next</span></li>
+    <li class="glass"><h3>QEMU acceptance</h3><p>Boot the live image, exercise the installer on disposable virtual disks and verify the installed system boots.</p><span class="tag">Required</span></li>
+    <li class="glass"><h3>Hardware and release</h3><p>Test real devices, close safety gaps, publish evidence and only then work toward a stable release.</p><span class="tag">Later</span></li>
   </ol>
 </section>
 
 <section class="block faq" id="faq">
   <h2>Questions.</h2>
-  <details class="glass"><summary>Is Zenova ready for daily use?</summary><p>No. It is experimental software, so expect bugs and missing features.</p></details>
-  <details class="glass"><summary>Is it based on Linux?</summary><p>Yes. Zenova is built on Linux and open-source components.</p></details>
-  <details class="glass"><summary>Will it run Windows apps?</summary><p>That is a long-term goal. It is not part of any current build, and we will say so here once it works.</p></details>
-  <details class="glass"><summary>Will it erase Windows?</summary><p>The installer is being designed to use a separate partition. Until that is verified in a release, test on a spare machine.</p></details>
-  <details class="glass"><summary>Where do I report a problem?</summary><p>Open an issue on the <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">GitHub repository</a> and include your laptop model.</p></details>
+  <details class="glass"><summary>Is Zenova ready for daily use?</summary><p>No. Zenova is pre-alpha. There is no documented successful ISO build, QEMU boot or complete installation acceptance yet.</p></details>
+  <details class="glass"><summary>What is Zenova built on?</summary><p>The current source targets Debian 13 Trixie for amd64 and uses GNOME Shell, Mutter, GDM and Wayland as its desktop foundation.</p></details>
+  <details class="glass"><summary>Does the website preview show the actual OS?</summary><p>No. The interactive desktop above is a website concept demo. It is not a screenshot or a running copy of the current GNOME desktop.</p></details>
+  <details class="glass"><summary>Can I install Zenova beside Windows?</summary><p>The guided installer is designed to use unallocated space and preserve the existing EFI partition. However, the full installer has not passed QEMU runtime acceptance. Do not use it on a physical disk.</p></details>
+  <details class="glass"><summary>Can I run Windows and Android apps?</summary><p>Optional Wine/Winetricks and Waydroid helpers are present in source. Actual compatibility is application- and hardware-dependent and has not been validated as a general feature.</p></details>
+  <details class="glass"><summary>Is Zenova secure enough for sensitive data?</summary><p>No. It is experimental software and must not be used for sensitive data. Read the published threat model and feature evidence before evaluating it.</p></details>
+  <details class="glass"><summary>Where can I follow development or report a problem?</summary><p>Read the <a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">OS source</a>, check the <a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">issue tracker</a>, or review the <a href="https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md" target="_blank" rel="noopener">feature evidence report</a>.</p></details>
 </section>
 </main>
 
 <footer class="foot">
   <span>© <span id="year"></span> Zenova OS Project</span>
-  <span><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">Feedback</a><a href="https://github.com/Isaacog12/zenova-website" target="_blank" rel="noopener">Website source</a></span>
+  <span><a href="https://github.com/Isaacog12/zenova-os" target="_blank" rel="noopener">OS source</a><a href="https://github.com/Tifebot/zenova-os" target="_blank" rel="noopener">Mirror</a><a href="https://github.com/Isaacog12/zenova-os/issues" target="_blank" rel="noopener">Feedback</a><a href="https://github.com/Isaacog12/zenova-website" target="_blank" rel="noopener">Website source</a></span>
 </footer>
 
 <div class="palette-bg" id="palette" hidden>
