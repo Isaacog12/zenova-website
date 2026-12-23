@@ -5,16 +5,24 @@ $("#year").textContent=new Date().getFullYear();
 // Clock
 const clock=$("#clock"),tick=()=>clock.textContent=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});tick();setInterval(tick,3e4);
 
-// Latest installable image. Component and dock update releases are skipped.
-const releases="https://github.com/Isaacog12/zenova-os/releases";
-fetch("https://api.github.com/repos/Isaacog12/zenova-os/releases?per_page=30").then(r=>r.ok?r.json():Promise.reject()).then(list=>{
- const r=list.find(x=>!x.draft&&x.assets.some(a=>/\.iso($|\.)/i.test(a.name))),el=$("#release-text");
- if(!r){el.textContent="No installable image published yet.";return}
+// Latest installable ISO across the two maintained source mirrors.
+const releaseRepos=["Isaacog12/zenova-os","Tifebot/zenova-os"];
+const releaseLinks=releaseRepos.map(r=>`https://github.com/${r}/releases`);
+Promise.all(releaseRepos.map(async repo=>{
+ const response=await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`);
+ if(!response.ok)throw new Error(`Release lookup failed for ${repo}`);
+ return (await response.json()).map(release=>({...release,sourceRepo:repo}));
+})).then(groups=>{
+ const releases=groups.flat().filter(r=>!r.draft&&r.assets?.some(a=>/\.iso($|\.)/i.test(a.name)));
+ releases.sort((a,b)=>new Date(b.published_at||0)-new Date(a.published_at||0));
+ const release=releases[0],el=$("#release-text");
+ if(!release){el.textContent="No installable ISO is published yet. Follow source and build progress on GitHub.";return}
  $(".dot").classList.add("ok");
- const a=document.createElement("a");a.href=r.html_url;a.target="_blank";a.rel="noopener";a.textContent=r.name||r.tag_name;
- el.replaceChildren(`Latest ${r.prerelease?"experimental ":""}image: `,a,`, ${new Date(r.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`);
-}).catch(()=>{$("#release-text").innerHTML=`See the <a href="${releases}" target="_blank" rel="noopener">releases page</a> for the latest build.`});
-
+ const a=document.createElement("a");a.href=release.html_url;a.target="_blank";a.rel="noopener";a.textContent=release.name||release.tag_name;
+ el.replaceChildren(`Latest ${release.prerelease?"experimental ":""}ISO: `,a,` · ${release.sourceRepo} · ${new Date(release.published_at).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}`);
+}).catch(()=>{
+ $("#release-text").textContent="Check the OS repositories for current image and build availability: "+releaseRepos.join(" / ");
+});
 // Shortcut label
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$("#open-palette kbd").textContent="Ctrl K";
 
@@ -52,19 +60,22 @@ const sw=$("#sw-glass");sw.addEventListener("click",()=>{const on=sw.getAttribut
 
 // Terminal
 const out=$("#out"),cmd=$("#cmd"),cmds={
- help:"Commands: about, status, roadmap, uname, clear",
- about:"Zenova OS is an experimental Linux-based desktop for laptops.",
- status:"Experimental. Not a stable release. Check GitHub for current builds.",
- roadmap:"Core system > Hardware confidence > Updates and apps > Public release",
- uname:"Zenova (Linux kernel) x86-64"};
+ help:"Commands: about, status, apps, security, installer, roadmap, uname, clear",
+ about:"Zenova is a pre-alpha Debian 13 Trixie amd64 operating system using GNOME Shell, Mutter, GDM and Wayland.",
+ status:"Pre-alpha. No successful ISO build, QEMU boot or full installer acceptance is documented yet. Do not install on a primary machine.",
+ apps:"APT and Flatpak paths are configured. AppImage support, optional Wine/Winetricks and Waydroid helpers are in source; runtime compatibility is unverified.",
+ security:"AppArmor, firewalld and signed APT configuration are in source. This is experimental software and must not hold sensitive data.",
+ installer:"The guided path targets unallocated space and preserves the existing EFI partition. QEMU runtime acceptance has not passed; do not use on a physical disk.",
+ roadmap:"Current source validation > ISO build > QEMU boot/install acceptance > hardware testing > stable release.",
+ uname:"Zenova / Debian 13 Trixie / amd64 / GNOME"};
 $("#term-form").addEventListener("submit",e=>{e.preventDefault();const c=cmd.value.trim().toLowerCase();cmd.value="";if(!c)return;
  if(c==="clear"){out.innerHTML="";return}
  const p=document.createElement("p");p.textContent=`% ${c}\n${cmds[c]||"command not found: "+c+". Try help."}`;out.append(p);$("#term").scrollTop=1e5});
 $("#term").addEventListener("click",()=>cmd.focus());
 
 // Command palette
-const items=[["Desktop preview","#desktop"],["Features","#features"],["Hardware support","#hardware"],["Roadmap","#roadmap"],["Questions","#faq"],
- ["Open Terminal","app:win-term"],["Open Settings","app:win-set"],["Download builds","https://github.com/Isaacog12/zenova-os/releases"],["Source on GitHub","https://github.com/Isaacog12/zenova-os"],["Report a problem","https://github.com/Isaacog12/zenova-os/issues"]];
+const items=[["Desktop concept preview","#desktop"],["Features","#features"],["Development status","#project-status"],["Applications and software sources","#applications"],["Hardware support","#hardware"],["Roadmap","#roadmap"],["Questions","#faq"],
+ ["Open Terminal","app:win-term"],["Open Settings","app:win-set"],["Check ISO releases","https://github.com/Isaacog12/zenova-os/releases"],["OS source (Isaacog12)","https://github.com/Isaacog12/zenova-os"],["OS source mirror (Tifebot)","https://github.com/Tifebot/zenova-os"],["Feature evidence report","https://github.com/Isaacog12/zenova-os/blob/main/docs/FEATURE-STATUS.md"],["Report a problem","https://github.com/Isaacog12/zenova-os/issues"]];
 const pal=$("#palette"),pq=$("#pq"),pl=$("#plist");let sel=0,shown=[];
 const render=()=>{const q=pq.value.toLowerCase();shown=items.filter(i=>i[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(shown.length-1,0));
  pl.innerHTML=shown.map((i,n)=>`<li role="option" class="${n===sel?"sel":""}" data-n="${n}">${i[0]}<small>${i[1].startsWith("http")?"GitHub":i[1].startsWith("app:")?"App":"Jump to"}</small></li>`).join("")||"<li>No results</li>"};
