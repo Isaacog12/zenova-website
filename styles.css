@@ -108,3 +108,15 @@ h3{font-size:19px;letter-spacing:-.01em;margin:12px 0 6px}
 .term{height:220px}.dock{gap:8px}.dock button{width:46px;height:46px}.laptop{padding:12px 8px 8px}.files{grid-template-columns:1fr}.side{display:none}.foot a{margin:0 16px 0 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.glass,.glass-flat{-webkit-backdrop-filter:none;backdrop-filter:none;background:#232640}}
+
+
+/* Project status and documentation */
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.status-card{border-radius:22px;padding:22px;min-width:0}
+.status-card h3{margin-top:14px}
+.status-card p,.evidence p{color:var(--muted);font-size:15px;margin-top:8px}
+.evidence{border-radius:22px;padding:24px;margin-top:16px}
+.evidence h3{margin-top:0}
+.doc-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px}
+.doc-links a{color:var(--accent2);font-size:14px;text-underline-offset:3px}
+@media(max-width:760px){.status-grid{grid-template-columns:1fr}.status-card,.evidence{padding:18px}}
